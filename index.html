@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرّب المذاكرة الذكي | خطة مذاكرة مبنية على علوم البيانات</title>
+  <meta name="description" content="منصة ويب ذكية تحلل درجات الطالب وعادات مذاكرته باستخدام K-Means والانحدار الخطي لتوليد جدول مذاكرة أسبوعي مخصص يتعدّل تلقائياً حسب التقدّم والكويزات القصيرة." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E4D64'/%3E%3Cpath d='M9 17l4.5 4.5L23 11' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ===== شاشة التسجيل والدخول ===== -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-editorial">
+        <div class="brand-mark">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M9 11l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span>مدرّب المذاكرة الذكي</span>
+        </div>
+
+        <h1 class="auth-title">جدول مذاكرة يُفكّر معك ويتعدّل كل أسبوع حسب تقدّمك</h1>
+        <p class="auth-lead">
+          سجّل موادك ودرجاتك وعادات مذاكرتك؛ تقوم نماذج التجميع (<strong>K-Means</strong>) والتنبؤ (<strong>Regression</strong>) بتحليل مستواك وبناء خطة أسبوعية ذكية تضع المادة الأضعف في وقت تركيزك مع يوم راحة، ثم تتحدث أسبوعياً وفق درجاتك والكويزات القصيرة.
+        </p>
+
+        <div class="auth-hero-frame">
+          <img src="assets/hero-study.jpg" alt="مكتب مذاكرة جامعية هادئ مع رسم بياني لتقدّم الطالب" />
+        </div>
+
+        <div class="auth-steps-row">
+          <div class="auth-mini-step">
+            <span>الخطوة 1 – 2</span>
+            <strong>إدخال البيانات</strong>
+            <p>موادك، درجاتك، ساعات مذاكرتك ونومك، ووقت تركيزك.</p>
+          </div>
+          <div class="auth-mini-step">
+            <span>الخطوة 3 – 4</span>
+            <strong>تحليل وخطة ذكية</strong>
+            <p>تحديد نمطك وتوقع الدرجات وتوليد جدول الأسبوع.</p>
+          </div>
+          <div class="auth-mini-step">
+            <span>الخطوة 5 – 6</span>
+            <strong>كويز وتعديل أسبوعي</strong>
+            <p>مقارنة المتوقع بالفعلي وتحديث الساعات تلقائياً.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">تسجيل الدخول</button>
+          <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">إنشاء حساب جديد</button>
+        </div>
+
+        <div id="auth-error" class="auth-error hidden" role="alert"></div>
+
+        <!-- نموذج الدخول -->
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">البريد الإلكتروني</label>
+            <input type="email" id="login-email" placeholder="name@university.edu" required />
+          </div>
+          <div class="field">
+            <label for="login-password">كلمة المرور</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">دخول إلى خطتي</button>
+        </form>
+
+        <!-- نموذج إنشاء حساب -->
+        <form id="register-form" class="hidden">
+          <div class="field">
+            <label for="reg-name">الاسم الكامل</label>
+            <input type="text" id="reg-name" placeholder="مثال: سارة علي" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">البريد الإلكتروني</label>
+            <input type="email" id="reg-email" placeholder="sara@university.edu" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reg-major">التخصص</label>
+              <input type="text" id="reg-major" placeholder="علوم البيانات" value="علوم البيانات" />
+            </div>
+            <div class="field">
+              <label for="reg-password">كلمة المرور</label>
+              <input type="password" id="reg-password" placeholder="4 أحرف على الأقل" minlength="4" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب والبدء</button>
+        </form>
+
+        <div class="auth-divider">أو جرّب فوراً</div>
+
+        <div class="demo-box">
+          <p>
+            <strong>مثال جاهز من وصف المشروع (أحمد):</strong> درجاته في الإحصاء ضعيفة (54%) ويركز بالليل بعد العشاء مع راحة يوم الجمعة وكويز إحصاء 40%.
+          </p>
+          <button type="button" id="btn-demo-login" class="btn btn-soft btn-block">
+            دخول سريع بحساب أحمد التجريبي
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== هيكل التطبيق بعد تسجيل الدخول ===== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="التنقل الرئيسي">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M9 11l2 2 4-4"></path>
+            </svg>
+          </span>
+          <span>مدرّب المذاكرة</span>
+        </div>
+        <small>خطة ذكية مدعومة بالبيانات</small>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="results">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>النتيجة والتحليل</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>جدول الأسبوع</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>المواد والعادات</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>الكويز الأسبوعي</span>
+          <span class="nav-badge">5 أسئلة</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>التقدّم والرسوم</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="models">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>البيانات والنماذج</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div id="sidebar-avatar" class="user-avatar">أ</div>
+          <div class="user-chip-info">
+            <strong id="sidebar-user-name">أحمد محمود</strong>
+            <span id="sidebar-user-major">علوم البيانات</span>
+          </div>
+        </div>
+        <button type="button" id="btn-logout" class="btn btn-ghost btn-sm btn-block">
+          تسجيل الخروج
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title-wrap">
+          <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-label="فتح القائمة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">النتيجة والتحليل</h1>
+            <p id="page-subtitle" class="page-subtitle">نمط مذاكرتك وتوقعات الدرجات من نماذج التجميع والانحدار</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="topbar-week-pill" class="week-pill">الأسبوع 2 • راحة: الجمعة</span>
+          <button type="button" id="btn-quick-quiz" class="btn btn-secondary btn-sm">حل كويز سريع</button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- 1. صفحة النتيجة والتحليل -->
+        <section id="view-results" class="view-panel"></section>
+
+        <!-- 2. صفحة جدول الأسبوع -->
+        <section id="view-schedule" class="view-panel hidden"></section>
+
+        <!-- 3. صفحة المواد والعادات -->
+        <section id="view-profile" class="view-panel hidden"></section>
+
+        <!-- 4. صفحة الكويز الأسبوعي -->
+        <section id="view-quiz" class="view-panel hidden"></section>
+
+        <!-- 5. صفحة التقدّم والرسوم البيانية -->
+        <section id="view-progress" class="view-panel hidden"></section>
+
+        <!-- 6. صفحة البيانات والنماذج -->
+        <section id="view-models" class="view-panel hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل مادة -->
+  <div id="subject-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="subject-modal-title">إضافة مادة دراسية</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-subject-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="subject-form">
+        <input type="hidden" id="sub-edit-id" />
+        <div class="field">
+          <label for="sub-name">اسم المادة</label>
+          <input type="text" id="sub-name" placeholder="مثال: الإحصاء والاحتمالات" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="sub-prev-grade">الدرجة السابقة (%)</label>
+            <input type="number" id="sub-prev-grade" min="0" max="100" value="65" required />
+          </div>
+          <div class="field">
+            <label for="sub-quiz-key">بنك الكويز المرتبط</label>
+            <select id="sub-quiz-key">
+              <option value="stats">الإحصاء والاحتمالات (12+ سؤالاً)</option>
+              <option value="prog">البرمجة (12+ سؤالاً)</option>
+              <option value="db">قواعد البيانات (12+ سؤالاً)</option>
+              <option value="math">الرياضيات المتقطعة (12+ سؤالاً)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>تقييمك الذاتي لمستواك في المادة (من 1 إلى 5)</label>
+          <div id="sub-rating-picker" class="rating-picker"></div>
+        </div>
+        <div class="field">
+          <label>لون المادة في الجدول والرسوم</label>
+          <div id="sub-color-picker" class="palette-picker"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-subject">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ وتحديث التحليل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة سؤال مخصص لبنك الأسئلة -->
+  <div id="question-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="question-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="question-modal-title">إضافة سؤال جديد لبنك الكويز</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-q-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="question-form">
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="q-subject">المادة</label>
+            <select id="q-subject">
+              <option value="stats">الإحصاء والاحتمالات</option>
+              <option value="prog">البرمجة</option>
+              <option value="db">قواعد البيانات</option>
+              <option value="math">الرياضيات المتقطعة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="q-topic">الموضوع</label>
+            <input type="text" id="q-topic" placeholder="مثال: الاحتمال الشرطي" required />
+          </div>
+          <div class="field">
+            <label for="q-diff">الصعوبة</label>
+            <select id="q-diff">
+              <option value="سهل">سهل</option>
+              <option value="متوسط" selected>متوسط</option>
+              <option value="صعب">صعب</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-text">نص السؤال</label>
+          <textarea id="q-text" rows="2" placeholder="اكتب سؤال الاختيار من متعدد هنا..." required></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label for="q-opt-0">الخيار (أ)</label><input type="text" id="q-opt-0" required /></div>
+          <div class="field"><label for="q-opt-1">الخيار (ب)</label><input type="text" id="q-opt-1" required /></div>
+          <div class="field"><label for="q-opt-2">الخيار (ج)</label><input type="text" id="q-opt-2" required /></div>
+          <div class="field"><label for="q-opt-3">الخيار (د)</label><input type="text" id="q-opt-3" required /></div>
+        </div>
+        <div class="field">
+          <label for="q-correct">الإجابة الصحيحة</label>
+          <select id="q-correct">
+            <option value="0">الخيار (أ)</option>
+            <option value="1">الخيار (ب)</option>
+            <option value="2">الخيار (ج)</option>
+            <option value="3">الخيار (د)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q-expl">شرح مختصر (اختياري)</label>
+          <input type="text" id="q-expl" placeholder="توضيح يظهر للطالب بعد الإجابة" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-q">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إضافة السؤال للبنك</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/quiz-bank.js"></script>
+  <script src="js/ml-engine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
